@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sosio.AI - Platform Pembelajaran Sosiologi Berbasis AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #2d3748;
+            --accent-blue: #3182ce;
+            --accent-purple: #805ad5;
+            --gradient: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            --light: #f7fafc;
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--secondary);
+            background-color: var(--white);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: var(--primary);
+            line-height: 1.3;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .section-title p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--secondary);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: var(--radius);
+            font-weight: 500;
+            font-family: 'Poppins', sans-serif;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: var(--white);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding-top: 150px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .hero-text {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--secondary);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .hero-visual {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 500px;
+            height: 400px;
+            background: var(--gradient);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-image::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+
+        /* About Section */
+        .about {
+            background-color: var(--white);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .about-visual {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .about-image {
+            width: 100%;
+            max-width: 400px;
+            height: 300px;
+            background: var(--gradient);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        /* Features Section */
+        .features {
+            background-color: #f8fafc;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        /* News Section */
+        .news {
+            background-color: var(--white);
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .news-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .news-image {
+            width: 100%;
+            height: 200px;
+            background: var(--gradient);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .news-content {
+            padding: 20px;
+        }
+
+        .news-source {
+            display: inline-block;
+            background: var(--gradient);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+
+        .news-content h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .news-content p {
+            color: #718096;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .news-date {
+            display: flex;
+            align-items: center;
+            color: #a0aec0;
+            font-size: 0.8rem;
+        }
+
+        .news-date i {
+            margin-right: 5px;
+        }
+
+        .news-more {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        /* Video Section */
+        .videos {
+            background-color: #f8fafc;
+        }
+
+        .video-categories {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .category-btn {
+            background: var(--white);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .category-btn.active,
+        .category-btn:hover {
+            background: var(--gradient);
+            color: var(--white);
+            border-color: transparent;
+        }
+
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .video-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .video-thumbnail {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            background: var(--gradient);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 3rem;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .video-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--primary);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .video-thumbnail:hover .video-play-btn {
+            background: var(--white);
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        .video-content {
+            padding: 20px;
+        }
+
+        .video-category {
+            display: inline-block;
+            background: var(--gradient);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+
+        .video-content h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .video-content p {
+            color: #718096;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .video-duration {
+            display: flex;
+            align-items: center;
+            color: #a0aec0;
+            font-size: 0.8rem;
+        }
+
+        .video-duration i {
+            margin-right: 5px;
+        }
+
+        /* Hexahelix Section */
+        .hexahelix {
+            background-color: var(--white);
+        }
+
+        .hexahelix-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hexahelix-diagram {
+            width: 100%;
+            max-width: 800px;
+            height: 400px;
+            margin: 40px 0;
+            background: var(--gradient);
+            border-radius: var(--radius);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.5rem;
+            position: relative;
+        }
+
+        .hexahelix-partners {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .partner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            max-width: 150px;
+        }
+
+        .partner-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        /* Why Matters Section */
+        .why-matters {
+            background-color: #f8fafc;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .stat-card p {
+            font-size: 1.1rem;
+        }
+
+        /* Demo Section */
+        .demo {
+            background-color: var(--white);
+        }
+
+        .demo-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .demo-buttons {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            color: var(--white);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #cbd5e0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            text-decoration: none;
+            transition: background 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--accent-blue);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #cbd5e0;
+            font-size: 0.9rem;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            position: relative;
+            width: 90%;
+            max-width: 800px;
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .modal-header h3 {
+            color: var(--white);
+            margin: 0;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 0;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero-content, .about-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-text, .about-text {
+                margin-bottom: 40px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+
+            .demo-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .news-grid,
+            .videos-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">Sosio.<span>AI</span></a>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">Tentang</a></li>
+                    <li><a href="#features">Fitur</a></li>
+                    <li><a href="#news">Berita</a></li>
+                    <li><a href="#videos">Video</a></li>
+                    <li><a href="#hexahelix">Model</a></li>
+                    <li><a href="#demo">Demo</a></li>
+                    <li><a href="#contact">Kontak</a></li>
+                </ul>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Sosio.AI — Platform Pembelajaran Sosiologi Berbasis Artificial Intelligence</h1>
+                    <p>Meningkatkan Complex Problem Solving, Literasi Digital, dan Dialektika Kritis di Era Digital Society.</p>
+                    <div class="hero-buttons">
+                        <a href="#demo" class="btn btn-primary">Mulai Eksplorasi</a>
+                        <a href="#demo" class="btn btn-secondary">Demo Platform</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-image">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Tentang Sosio.AI</h2>
+                    <p>Sosio.AI adalah platform pembelajaran sosiologi berbasis AI yang menggabungkan analisis berita, pembelajaran berbasis kasus, dialektika chatbot, dan simulasi penelitian.</p>
+                    <p>Misi kami adalah meningkatkan kemampuan berpikir tingkat tinggi (analisis–evaluasi–kreasi), memerangi hoaks, dan mendukung SDGs 4 & 17.</p>
+                    <a href="#features" class="btn btn-primary">Pelajari Fitur</a>
+                </div>
+                <div class="about-visual">
+                    <div class="about-image">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Fitur Utama</h2>
+                <p>Platform Sosio.AI dilengkapi dengan berbagai fitur canggih untuk mendukung pembelajaran sosiologi yang interaktif dan mendalam.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI Chatbot Dialektika</h3>
+                    <p>Students debate, argue, and latihan berpikir reflektif dengan "Provokator Dialektika".</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Social Research Simulator</h3>
+                    <p>Fitur penelitian mini: rumusan masalah → kerangka teori → analisis data sosial.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                    <h3>Trend & News Analyzer</h3>
+                    <p>AI membantu siswa membedakan fakta, opini, framing, dan bias media.</p>
+                </div>
+    </section>
+
+    <!-- News Section -->
+    <section class="news" id="news">
+        <div class="container">
+            <div class="section-title">
+                <h2>Berita Sosial Terkini</h2>
+                <p>Analisis isu-isu sosial terkini untuk pembelajaran sosiologi yang relevan dengan konteks kekinian.</p>
+            </div>
+            <div class="news-grid" id="news-container">
+                <!-- Berita akan dimuat di sini melalui JavaScript -->
+            </div>
+            <div class="news-more">
+                <a href="#" class="btn btn-secondary">Lihat Lebih Banyak Berita</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Videos Section -->
+    <section class="videos" id="videos">
+        <div class="container">
+            <div class="section-title">
+                <h2>Video Pembelajaran</h2>
+                <p>Pelajari konsep penelitian sosial dan dialektika berpikir melalui video pembelajaran interaktif.</p>
+            </div>
+            
+            <div class="video-categories">
+                <button class="category-btn active" data-category="all">Semua Video</button>
+                <button class="category-btn" data-category="research">Penelitian Sosial</button>
+                <button class="category-btn" data-category="dialectics">Dialektika Berpikir</button>
+            </div>
+            
+            <div class="videos-grid" id="videos-container">
+                <!-- Video akan dimuat di sini melalui JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Why It Matters Section -->
+    <section class="why-matters">
+        <div class="container">
+            <div class="section-title">
+                <h2>Mengapa Ini Penting?</h2>
+                <p>Data menunjukkan urgensi peningkatan kemampuan literasi digital dan berpikir kritis di Indonesia.</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">30%</div>
+                    <p>Hanya 30% siswa Indonesia mencapai level membaca PISA ≥2.</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">69.9%</div>
+                    <p>Siswa Indonesia masih berada di level 1 dalam kemampuan membaca.</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">+25%</div>
+                    <p>Peredaran hoaks nasional terus meningkat setiap tahunnya.</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">SDGs 2030</div>
+                    <p>Literasi menjadi bagian dari Tujuan Pembangunan Berkelanjutan 2030.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section class="demo" id="demo">
+        <div class="container">
+            <div class="demo-content">
+                <div class="section-title">
+                    <h2>Coba Platform Sosio.AI</h2>
+                    <p>Jelajahi fitur-fitur utama platform kami dengan demo interaktif.</p>
+                </div>
+                <div class="demo-buttons">
+                    <div class="demo-buttons">
+    <a href="https://www.chatbase.co/chatbot-iframe/433rmfTBtdiJza3qKv8xg" 
+       class="btn btn-primary" 
+       target="_blank">
+       Coba AI Chatbot
+    </a>
+                    
+                        <a href="https://www.google.com/search?q=berita+dan+informasi+masalah+sosial&rlz=1C1UEAD_enID1115ID1115&oq=BERI&gs_lcrp=EgZjaHJvbWUqCAgBEEUYJxg7Mg4IABBFGCcYOxiABBiKBTIICAEQRRgnGDsyBggCEEUYQDIGCAMQRRg5Mg0IBBAAGLEDGMkDGIAEMgYIBRBFGD0yBggGEEUYPTIGCAcQRRg80gEIMjg5NWowajmoAgawAgHxBelgBYRDfA69&sourceid=chrome&ie=UTF-8"
+       class="btn btn-secondary"
+       target="_blank">
+       Jelajahi Kasus Sosial
+    </a>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Sosio.AI</h3>
+                    <p>Platform pembelajaran sosiologi berbasis AI untuk meningkatkan kemampuan berpikir kritis dan literasi digital.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Menu</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Fitur</a></li>
+                        <li><a href="#research">Research</a></li>
+                        <li><a href="#educator">Educator Dashboard</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+<div class="footer-column">
+    <h3>Didukung Oleh</h3>
+    <ul class="footer-links">
+        <li>
+            <i class="fas fa-university"></i>
+            <a href="https://kemendikdasmen.go.id/" target="_blank">Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi</a>
+        </li>
+        <li>
+            <i class="fas fa-school"></i>
+            <a href="https://unp.ac.id/" target="_blank">Universitas Negeri Padang (UNP)</a>
+        </li>
+        <li>
+            <i class="fas fa-building"></i>
+            <a href="https://sman1madiun.sch.id/" target="_blank">SMA Negeri 1 Madiun</a>
+                    </li>
+                </ul>
+            </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Sosio.AI — Prototipe Milik Waluyani Dyah Mustikaningratri. Dipersembahkan untuk Lomba Essay Universitas Negeri Padang.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Video Modal -->
+    <div class="modal" id="videoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Video Pembelajaran</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="video-container">
+                    <iframe id="modalVideo" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data berita sosial
+        const newsData = [
+            {
+                title: "Kasus Luwu Utara Jadi Pengingat Rapuhnya Sistem Ketenagakerjaan Guru Honorer",
+                source: "Tempo",
+                date: "15 Juni 2023",
+                summary: "Koalisi masyarakat sipil menilai kasus pemecatan guru honorer di Luwu Utara menunjukkan kerapuhan sistem ketenagakerjaan guru di Indonesia.",
+                url: "https://www.tempo.co/politik/koalisi-kasus-luwu-utara-jadi-pengingat-rapuhnya-sistem-ketenagakerjaan-guru-honorer-2089631",
+                image: "education"
+            },
+            {
+                title: "Pemerhati Anak Soroti 6 Kejanggalan Kasus Bom Rakitan SMAN 72",
+                source: "Tempo",
+                date: "14 Juni 2023",
+                summary: "Pemerhati anak menemukan beberapa kejanggalan dalam penanganan kasus bom rakitan di SMAN 72 Jakarta yang melibatkan pelajar.",
+                url: "https://www.tempo.co/politik/pemerhati-anak-soroti-6-kejanggalan-kasus-bom-rakitan-sman-72-2089524",
+                image: "education"
+            },
+            {
+                title: "Menkes Curhat ke DPR: UU Kesehatan Digugat Terus",
+                source: "Tempo",
+                date: "13 Juni 2023",
+                summary: "Menteri Kesehatan mengeluhkan banyaknya gugatan terhadap UU Kesehatan yang dinilai menghambat implementasi berbagai program kesehatan.",
+                url: "https://www.tempo.co/politik/menkes-curhat-ke-dpr-uu-kesehatan-digugat-terus-2089496",
+                image: "health"
+            },
+            {
+                title: "KPAI Akan Laporkan Elham Yahya Usai Viral Cium Anak Kecil",
+                source: "Tempo",
+                date: "12 Juni 2023",
+                summary: "Komisi Perlindungan Anak Indonesia akan melaporkan Elham Yahya ke pihak berwajib setelah video viralnya mencium anak kecil.",
+                url: "https://www.tempo.co/politik/kpai-akan-laporkan-elham-yahya-usai-viral-cium-anak-kecil-2089174",
+                image: "social"
+            },
+            {
+                title: "Warga Blokir Jalan Kampung Gegara Bangun Rumah di Semarang",
+                source: "Detik",
+                date: "11 Juni 2023",
+                summary: "Konflik sosial terjadi di Semarang akibat pembangunan rumah yang memicu warga memblokir jalan kampung sebagai bentuk protes.",
+                url: "https://www.detik.com/jateng/berita/d-8146194/warga-blokir-jalan-kampung-gegara-bangun-rumah-di-semarang-ternyata-akamsi",
+                image: "social"
+            },
+            {
+                title: "Prabowo Tegas Soal Keracunan MBG: Ini Masalah Besar",
+                source: "Detik",
+                date: "10 Juni 2023",
+                summary: "Prabowo Subianto menegaskan masalah keracunan makanan berformalin (MBG) sebagai masalah besar yang perlu penanganan serius.",
+                url: "https://www.detik.com/bali/berita/d-8134490/prabowo-tegas-soal-keracunan-mbg-ini-masalah-besar",
+                image: "health"
+            },
+            {
+                title: "3 Negara yang Boncos Karena Judi Online Selain Indonesia",
+                source: "Detik",
+                date: "9 Juni 2023",
+                summary: "Studi menunjukkan Indonesia bukan satu-satunya negara yang mengalami kerugian besar akibat maraknya judi online.",
+                url: "https://www.detik.com/sumut/berita/d-8045850/3-negara-yang-boncos-karena-judi-online-selain-indonesia",
+                image: "social"
+            }
+        ];
+
+        // Data video pembelajaran
+        const videoData = [
+            {
+                title: "Metodologi Penelitian Sosial: Konsep Dasar",
+                category: "research",
+                duration: "15:30",
+                description: "Pelajari konsep dasar metodologi penelitian sosial dan langkah-langkah penyusunan penelitian.",
+                youtubeId: "Dx12I-lfn58",
+                thumbnail: "research"
+            },
+            {
+                title: "Teknik Pengumpulan Data dalam Penelitian Kualitatif",
+                category: "research",
+                duration: "22:45",
+                description: "Jelajahi berbagai teknik pengumpulan data dalam penelitian kualitatif dan penerapannya.",
+                youtubeId: "itCl8DXJ2nQ",
+                thumbnail: "research"
+            },
+            {
+                title: "Analisis Data Kualitatif: Interpretasi Fenomena Sosial",
+                category: "research",
+                duration: "18:20",
+                description: "Panduan analisis data kualitatif untuk menginterpretasi fenomena sosial secara mendalam.",
+                youtubeId: "FtckiwCy3kA",
+                thumbnail: "research"
+            },
+            {
+                title: "Dialektika Berpikir Kritis: Konsep dan Penerapan",
+                category: "dialectics",
+                duration: "25:15",
+                description: "Pahami konsep dialektika berpikir kritis dan cara menerapkannya dalam analisis masalah sosial.",
+                youtubeId: "bneO0JAauUA",
+                thumbnail: "dialectics"
+            },
+            {
+                title: "Teknik Debat dan Argumentasi dalam Dialektika",
+                category: "dialectics",
+                duration: "19:40",
+                description: "Pelajari teknik debat dan penyusunan argumentasi yang efektif dalam dialektika berpikir.",
+                youtubeId: "7ArL5kAGuQA",
+                thumbnail: "dialectics"
+            },
+            {
+                title: "Mengasah Kemampuan Berpikir Dialektis",
+                category: "dialectics",
+                duration: "21:10",
+                description: "Latihan praktis untuk mengasah kemampuan berpikir dialektis dalam konteks masalah sosial.",
+                youtubeId: "1Xqc0WEwIAk",
+                thumbnail: "dialectics"
+            }
+        ];
+
+        // Fungsi untuk memuat berita
+        function loadNews() {
+            const newsContainer = document.getElementById('news-container');
+            
+            newsData.forEach(news => {
+                const newsCard = document.createElement('div');
+                newsCard.className = 'news-card';
+                
+                // Tentukan ikon berdasarkan kategori gambar
+                let iconClass = 'fas fa-newspaper';
+                if (news.image === 'education') iconClass = 'fas fa-graduation-cap';
+                if (news.image === 'health') iconClass = 'fas fa-heartbeat';
+                if (news.image === 'social') iconClass = 'fas fa-users';
+                
+                newsCard.innerHTML = `
+                    <div class="news-image">
+                        <i class="${iconClass}"></i>
+                    </div>
+                    <div class="news-content">
+                        <span class="news-source">${news.source}</span>
+                        <h3>${news.title}</h3>
+                        <p>${news.summary}</p>
+                        <div class="news-date">
+                            <i class="far fa-calendar"></i> ${news.date}
+                        </div>
+                    </div>
+                `;
+                
+                // Tambahkan event listener untuk membuka berita
+                newsCard.addEventListener('click', () => {
+                    window.open(news.url, '_blank');
+                });
+                
+                newsContainer.appendChild(newsCard);
+            });
+        }
+
+        // Fungsi untuk memuat video
+        function loadVideos(category = 'all') {
+            const videosContainer = document.getElementById('videos-container');
+            videosContainer.innerHTML = '';
+            
+            const filteredVideos = category === 'all' 
+                ? videoData 
+                : videoData.filter(video => video.category === category);
+            
+            filteredVideos.forEach(video => {
+                const videoCard = document.createElement('div');
+                videoCard.className = 'video-card';
+                
+                // Tentukan ikon berdasarkan kategori
+                let iconClass = 'fas fa-play';
+                let categoryText = video.category === 'research' ? 'Penelitian Sosial' : 'Dialektika Berpikir';
+                
+                videoCard.innerHTML = `
+                    <div class="video-thumbnail" data-video-id="${video.youtubeId}">
+                        <i class="${iconClass} video-play-btn"></i>
+                    </div>
+                    <div class="video-content">
+                        <span class="video-category">${categoryText}</span>
+                        <h3>${video.title}</h3>
+                        <p>${video.description}</p>
+                        <div class="video-duration">
+                            <i class="far fa-clock"></i> ${video.duration}
+                        </div>
+                    </div>
+                `;
+                
+                // Tambahkan event listener untuk memutar video
+                const thumbnail = videoCard.querySelector('.video-thumbnail');
+                thumbnail.addEventListener('click', () => {
+                    openVideoModal(video.youtubeId, video.title);
+                });
+                
+                videosContainer.appendChild(videoCard);
+            });
+        }
+
+        // Fungsi untuk membuka modal video
+        function openVideoModal(videoId, title) {
+            const modal = document.getElementById('videoModal');
+            const modalVideo = document.getElementById('modalVideo');
+            const modalTitle = document.getElementById('modalTitle');
+            
+            modalVideo.src = `https://www.youtube.com/embed/${videoId}`;
+            modalTitle.textContent = title;
+            modal.style.display = 'flex';
+            
+            // Tambahkan event listener untuk menutup modal
+            const closeBtn = document.querySelector('.close-modal');
+            closeBtn.onclick = () => {
+                modal.style.display = 'none';
+                modalVideo.src = '';
+            };
+            
+            // Tutup modal ketika klik di luar konten
+            modal.onclick = (e) => {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                    modalVideo.src = '';
+                }
+            };
+        }
+
+        // Simple mobile menu toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (window.innerWidth <= 768) {
+                        document.querySelector('.nav-links').style.display = 'none';
+                    }
+                }
+            });
+        });
+
+        // Filter video berdasarkan kategori
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Hapus kelas active dari semua tombol
+                document.querySelectorAll('.category-btn').forEach(b => {
+                    b.classList.remove('active');
+                });
+                
+                // Tambahkan kelas active ke tombol yang diklik
+                this.classList.add('active');
+                
+                // Muat video berdasarkan kategori
+                const category = this.getAttribute('data-category');
+                loadVideos(category);
+            });
+        });
+
+        // Add fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('section, .feature-card, .stat-card, .news-card, .video-card').forEach(el => {
+            el.style.opacity = 0;
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(el);
+        });
+
+        // Muat berita dan video saat halaman selesai dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            loadNews();
+            loadVideos();
+        });
+    </script>
+</body>
+</html>
